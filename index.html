@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061a35">
+  <title>SafeCircle</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <main>
+    <header><div class="identity"><span class="brand-mark">◉</span><strong>SafeCircle</strong></div><span id="network" class="network">Checking connection…</span></header>
+
+    <section id="page-home" class="app-page active">
+      <section class="hero">
+        <div class="status-card"><p id="status-dot">● SAFE</p><h1 id="status-title">You’re protected</h1><p id="dashboard-greeting">Add your profile in Settings to personalise SOS.</p><p id="location-status">Location ready when you need it</p></div>
+        <section class="sos-area"><div class="sos-ring"><button id="sos-button" aria-label="Activate SOS">SOS<span>Hold 2 seconds</span></button></div><p id="hint">Press and hold to activate emergency mode</p></section>
+      </section>
+      <section id="active-panel" hidden><div class="active-heading"><p class="danger">● SOS ACTIVE</p><span>Emergency mode</span></div><p id="recording-status">Preparing recording…</p><p id="last-location">Live location: starting…</p><button class="cancel" id="cancel-button">Cancel SOS</button></section>
+      <section class="quick-grid" aria-label="Safety features"><div><span>⌖</span><b>Live location</b><small>Shared in SMS</small></div><div><span>◉</span><b>Audio evidence</b><small>On-device recording</small></div><div><span>⌁</span><b>Private by default</b><small>Stored on device</small></div></section>
+      <section class="card voice-card"><div><p class="eyebrow">VOICE SOS</p><h2>“Hey SafeCircle, I need help”</h2><p id="voice-status" class="card-copy">Turn on listening, then say the phrase to activate SOS.</p></div><button id="voice-toggle" class="voice-button" type="button">Start listening</button></section>
+      <section class="card escape-card"><div><p class="eyebrow">QUICK EXIT</p><h2>Escape call</h2><p class="card-copy">Show a believable incoming call screen to help you step away. It does not place a real call.</p></div><button id="escape-call" class="escape-button" type="button">Start call</button></section>
+      <section class="card trigger-card"><div><p class="eyebrow">QUICK TRIGGER</p><h2>Three-tap SOS</h2><p>Tap the on-screen SOS button three times rapidly to activate it.</p></div><button id="triple-tap-toggle" class="toggle" type="button" aria-pressed="false">Off</button></section>
+    </section>
+
+    <section id="page-journey" class="app-page">
+      <div class="page-intro"><p class="eyebrow">JOURNEY</p><h1>Move with more confidence</h1><p>Keep a private record of how places and routes felt to you.</p></div>
+      <section class="card checkin-card"><div><p class="eyebrow">SAFETY CHECK-IN</p><h2>Set a check-in reminder</h2><p class="card-copy">If you do not check in before the timer ends, SafeCircle shows an urgent local reminder. It cannot contact anyone automatically.</p></div><div class="checkin-controls"><select id="checkin-minutes" aria-label="Check-in time"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select><button id="start-checkin" type="button">Start</button></div><p id="checkin-status" class="saved-status">No check-in is scheduled.</p></section>
+      <section class="card route-card"><div class="section-heading"><div><p class="eyebrow">ROUTE FEEDBACK</p><h2>How did this route feel?</h2></div><span>Local only</span></div><p class="card-copy">This is a personal note, not a live safety rating or a guarantee that a route is safe.</p><form id="route-form"><input name="route" required placeholder="Route or area"><select name="rating" aria-label="Safety rating"><option value="safe">Felt safe</option><option value="caution">Use caution</option><option value="unsafe">Felt unsafe</option></select><input name="note" placeholder="Optional note"><button>Save feedback</button></form></section>
+    </section>
+
+    <section id="page-activity" class="app-page">
+      <div class="page-intro"><p class="eyebrow">ACTIVITY</p><h1>Your private safety log</h1><p>Recent route feedback is stored only in this browser.</p></div>
+      <section class="card"><div class="section-heading"><div><p class="eyebrow">ROUTE HISTORY</p><h2>Recent feedback</h2></div><span>Last 5</span></div><div id="route-feedback" class="route-feedback"></div></section>
+      <section class="card"><div class="section-heading"><div><p class="eyebrow">YOUR CIRCLE</p><h2>Emergency contacts</h2></div><span id="contact-count">0 saved</span></div><div id="contacts"></div><form id="contact-form"><input name="name" required placeholder="Name"><input name="phone" required inputmode="tel" placeholder="Phone number"><button>Add contact</button></form></section>
+    </section>
+
+    <section id="page-settings" class="app-page">
+      <div class="page-intro"><p class="eyebrow">SETTINGS</p><h1>Make SafeCircle yours</h1><p>Everything below stays on this device.</p></div>
+      <section class="card profile-card"><div class="section-heading"><div><p class="eyebrow">YOUR PROFILE</p><h2>SOS identity</h2></div><span class="private-chip">Private</span></div><p class="card-copy">Your name and mobile number are included in the SOS message so contacts know who needs help. Your phone’s SMS app chooses the actual sending SIM/number.</p><form id="profile-form"><input id="user-name" name="userName" required placeholder="Your name"><input id="user-phone" name="userPhone" required inputmode="tel" placeholder="Your mobile number"><button>Save profile</button></form><p id="profile-status" class="saved-status"></p></section>
+      <section class="card police-card"><div class="section-heading"><div><p class="eyebrow">EMERGENCY SERVICE</p><h2>Police / emergency number</h2></div><span class="private-chip">Private</span></div><p class="card-copy">Save the local number you want to call. It is never dialled automatically.</p><form id="police-form"><input id="police-number" name="policeNumber" required inputmode="tel" placeholder="e.g. 112"><button>Save number</button></form><p id="police-status" class="saved-status"></p><button id="call-police" class="call-button" type="button" disabled>Open call screen</button></section>
+      <section class="card setting-row"><div><p class="eyebrow">QUIET SOS</p><h2>Silent message delivery</h2><p class="card-copy">Not available in a browser. Silent SMS delivery requires an approved native mobile app or messaging service.</p></div><span class="unavailable">Native only</span></section>
+      <section class="hardware-card"><div class="hardware-icon">⌁</div><div><p class="eyebrow">DEVICE INTEGRATION</p><h2>Power-button SOS</h2><p>Web browsers cannot receive power-button presses. Configure your phone’s built-in Emergency SOS for a hardware shortcut.</p></div></section>
+      <section class="notice"><h2>Privacy first</h2><p>SafeCircle does not upload your contacts, route notes, or check-ins. SMS and calls open your device’s own apps so you remain in control.</p></section>
+    </section>
+  </main>
+  <section id="escape-call-screen" class="escape-call-screen" hidden aria-live="assertive"><div class="call-top"><span>9:41</span><span>●●●</span></div><div class="caller-avatar">F</div><p>Incoming call</p><h1>Father</h1><span class="caller-number">Mobile</span><div class="call-actions"><button id="decline-escape-call" class="call-action decline" type="button"><span>×</span>Decline</button><button id="answer-escape-call" class="call-action answer" type="button"><span>☎</span>Answer</button></div></section>
+  <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-page="home" type="button"><span>⌂</span>Home</button><button class="nav-item" data-page="journey" type="button"><span>⌖</span>Journey</button><button class="nav-item" data-page="activity" type="button"><span>◷</span>Activity</button><button class="nav-item" data-page="settings" type="button"><span>⚙</span>Settings</button></nav>
+  <script src="static/app.js"></script>
+</body>
+</html>
